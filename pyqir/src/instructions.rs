@@ -288,7 +288,8 @@ impl From<LLVMOpcode> for Opcode {
             LLVMOpcode::LLVMAtomicCmpXchg => Self::AtomicCmpXchg,
             LLVMOpcode::LLVMAtomicRMW => Self::AtomicRmw,
             LLVMOpcode::LLVMBitCast => Self::BitCast,
-            LLVMOpcode::LLVMBr => Self::Br,
+            // LLVMOpcode::LLVMBr => Self::Br,
+            LLVMOpcode::LLVMCondBr | LLVMOpcode::LLVMUncondBr => Self::Br,
             LLVMOpcode::LLVMCall => Self::Call,
             LLVMOpcode::LLVMCallBr => Self::CallBr,
             LLVMOpcode::LLVMCatchPad => Self::CatchPad,
@@ -347,6 +348,7 @@ impl From<LLVMOpcode> for Opcode {
             LLVMOpcode::LLVMVAArg => Self::VaArg,
             LLVMOpcode::LLVMXor => Self::Xor,
             LLVMOpcode::LLVMZExt => Self::ZExt,
+            LLVMOpcode::LLVMPtrToAddr => todo!(),
         }
     }
 }

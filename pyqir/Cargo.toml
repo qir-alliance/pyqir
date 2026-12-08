@@ -18,12 +18,14 @@ pyo3 = { workspace = true, features = [
 llvm-sys-181 = { package = "llvm-sys", version = "181.2", optional = true }
 llvm-sys-191 = { package = "llvm-sys", version = "191.0", optional = true }
 llvm-sys-201 = { package = "llvm-sys", version = "201.0", optional = true }
+llvm-sys-231 = { package = "llvm-sys", version = "231.0", optional = true }
 qirlib = { path = "../qirlib" }
 
 [features]
 llvm18-1 = ["llvm-sys-181", "qirlib/llvm18-1"]
 llvm19-1 = ["llvm-sys-191", "qirlib/llvm19-1"]
 llvm20-1 = ["llvm-sys-201", "qirlib/llvm20-1"]
+llvm23-1 = ["llvm-sys-231", "qirlib/llvm23-1"]
 
 [lib]
 crate-type = ["cdylib"]

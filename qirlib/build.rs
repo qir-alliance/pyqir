@@ -19,7 +19,8 @@ extern crate cc;
 #[cfg(all(
     not(any(feature = "llvm18-1")),
     not(any(feature = "llvm19-1")),
-    not(any(feature = "llvm20-1"))
+    not(any(feature = "llvm20-1")),
+    not(any(feature = "llvm23-1"))
 ))]
 compile_error!(
     "One of the features `qirlib/llvm18-1`, `qirlib/llvm19-1`, and `qirlib/llvm20-1` must be used exclusive."
@@ -33,6 +34,9 @@ compile_error!(
     all(feature = "llvm19-1", feature = "llvm20-1"),
     all(feature = "llvm20-1", feature = "llvm18-1"),
     all(feature = "llvm20-1", feature = "llvm19-1"),
+    all(feature = "llvm23-1", feature = "llvm18-1"),
+    all(feature = "llvm23-1", feature = "llvm19-1"),
+    all(feature = "llvm23-1", feature = "llvm20-1"),
 ))]
 compile_error!(
     "Features `qirlib/llvm18-1`, `qirlib/llvm19-1`, and `qirlib/llvm20-1` must be used exclusive."
@@ -299,6 +303,8 @@ fn get_llvm_tag() -> String {
         "llvmorg-19.1.0".to_owned() // a4bf6cd
     } else if cfg!(feature = "llvm20-1") {
         "llvmorg-20.1.0".to_owned() // 24a30da
+    } else if cfg!(feature = "llvm23-1") {
+        "llvmorg-23.1.0".to_owned() // missing commit hash...
     } else {
         panic!("Unsupported LLVM version. The LLVM feature flags or QIRLIB_LLVM_TAG must be set.")
     }
@@ -344,6 +350,8 @@ fn locate_llvm_config() -> Option<PathBuf> {
         "19"
     } else if cfg!(feature = "llvm20-1") {
         "20"
+    } else if cfg!(feature = "llvm23-1") {
+        "23"
     } else {
         "unknown"
     };

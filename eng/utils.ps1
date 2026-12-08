@@ -245,8 +245,8 @@ function Get-LLVMFeatureVersion {
         $env:PYQIR_LLVM_FEATURE_VERSION
     }
     else {
-        # "llvm18-1", "llvm19-1", or "llvm20-1"
-        "llvm20-1"
+        # "llvm18-1", "llvm19-1", "llvm20-1", or "llvm23-1"
+        "llvm23-1"
     }
 }
 
@@ -296,7 +296,7 @@ function install-llvm {
         [ValidateSet("download", "build")]
         [string]$operation,
         [Parameter(Mandatory)]
-        [ValidateSet("llvm18-1", "llvm19-1", "llvm20-1")]
+        [ValidateSet("llvm18-1", "llvm19-1", "llvm20-1", "llvm23-1")]
         [string]$feature
     )
 

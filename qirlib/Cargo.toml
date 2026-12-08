@@ -13,6 +13,7 @@ const-str = { workspace = true }
 llvm-sys-181 = { package = "llvm-sys", version = "181", optional = true }
 llvm-sys-191 = { package = "llvm-sys", version = "191", optional = true }
 llvm-sys-201 = { package = "llvm-sys", version = "201", optional = true }
+llvm-sys-231 = { package = "llvm-sys", version = "231", optional = true }
 
 [dev-dependencies]
 normalize-line-endings = "0.3"
@@ -29,6 +30,7 @@ no-module-metadata = []
 llvm18-1 = ["llvm-sys-181"]
 llvm19-1 = ["llvm-sys-191"]
 llvm20-1 = ["llvm-sys-201"]
+llvm23-1 = ["llvm-sys-231"]
 
 # default to use llvm-sys for llvm linking
 default = ["external-llvm-linking"]
@@ -39,6 +41,7 @@ external-llvm-linking = []
 llvm18-1-no-llvm-linking = ["llvm18-1", "no-llvm-linking", "llvm-sys-181/disable-alltargets-init", "llvm-sys-181/no-llvm-linking"]
 llvm19-1-no-llvm-linking = ["llvm19-1", "no-llvm-linking", "llvm-sys-191/disable-alltargets-init", "llvm-sys-191/no-llvm-linking"]
 llvm20-1-no-llvm-linking = ["llvm20-1", "no-llvm-linking", "llvm-sys-201/disable-alltargets-init", "llvm-sys-201/no-llvm-linking"]
+llvm23-1-no-llvm-linking = ["llvm23-1", "no-llvm-linking", "llvm-sys-231/disable-alltargets-init", "llvm-sys-231/no-llvm-linking"]
 
 no-llvm-linking = []
 
@@ -47,6 +50,7 @@ no-llvm-linking = []
 llvm18-1-qirlib-llvm-linking = ["llvm18-1", "qirlib-llvm-linking", "llvm-sys-181/disable-alltargets-init", "llvm-sys-181/no-llvm-linking"]
 llvm19-1-qirlib-llvm-linking = ["llvm19-1", "qirlib-llvm-linking", "llvm-sys-191/disable-alltargets-init", "llvm-sys-191/no-llvm-linking"]
 llvm20-1-qirlib-llvm-linking = ["llvm20-1", "qirlib-llvm-linking", "llvm-sys-201/disable-alltargets-init", "llvm-sys-201/no-llvm-linking"]
+llvm23-1-qirlib-llvm-linking = ["llvm23-1", "qirlib-llvm-linking", "llvm-sys-231/disable-alltargets-init", "llvm-sys-231/no-llvm-linking"]
 
 qirlib-llvm-linking = []
 

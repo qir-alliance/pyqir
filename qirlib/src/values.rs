@@ -178,7 +178,7 @@ pub unsafe fn global_string(module: LLVMModuleRef, value: &[u8]) -> LLVMValueRef
     )
 }
 
-#[cfg(any(feature = "llvm19-1", feature = "llvm20-1"))]
+#[cfg(any(feature = "llvm19-1", feature = "llvm20-1", feature = "llvm23-1"))]
 pub unsafe fn global_string(module: LLVMModuleRef, value: &[u8]) -> LLVMValueRef {
     let context = LLVMGetModuleContext(module);
     let string = LLVMConstStringInContext2(context, value.as_ptr().cast(), value.len(), 0);

@@ -100,6 +100,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "llvm-sys"
+version = "231.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e2e9bcc908583d3ceaa3b4859444c619113d5b70587b98774a20fd6c56fb5bc0"
+dependencies = [
+ "anyhow",
+ "cc",
+ "lazy_static",
+ "libc",
+ "regex-lite",
+ "semver",
+]
+
+[[package]]
 name = "normalize-line-endings"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -191,6 +205,7 @@ dependencies = [
  "llvm-sys 181.2.0",
  "llvm-sys 191.0.0",
  "llvm-sys 201.0.1",
+ "llvm-sys 231.0.4",
  "pyo3",
  "qirlib",
 ]
@@ -205,6 +220,7 @@ dependencies = [
  "llvm-sys 181.2.0",
  "llvm-sys 191.0.0",
  "llvm-sys 201.0.1",
+ "llvm-sys 231.0.4",
  "normalize-line-endings",
 ]
 

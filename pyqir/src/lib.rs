@@ -11,6 +11,8 @@ extern crate llvm_sys_181 as llvm_sys;
 extern crate llvm_sys_191 as llvm_sys;
 #[cfg(feature = "llvm20-1")]
 extern crate llvm_sys_201 as llvm_sys;
+#[cfg(feature = "llvm23-1")]
+extern crate llvm_sys_231 as llvm_sys;
 
 mod builder;
 mod core;
